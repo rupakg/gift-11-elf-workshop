@@ -1,5 +1,5 @@
 // Network first, cache fallback, so the app opens offline after one visit. Same-origin GET requests only.
-const CACHE = "thank-you-notes-v2";
+const CACHE = "elf-workshop-v1";
 // Files cached on install so the app can be installed and opened offline even before the first reload.
 const PRECACHE = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-192.png", "/icons/maskable-512.png", "/favicon.svg"];
 
