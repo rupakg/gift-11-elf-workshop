@@ -1,59 +1,57 @@
-# Next.js template (static export)
+# Elf Workshop (Gift 11)
 
-![App preview](og/og.png)
+![Elf Workshop preview](og/og.png)
 
-Base for the four Next.js gift apps (Thank-You Notes, Fresh Start Planner, Elf Workshop, AI Adoption Roadmap). Same tokens, shell, footer (including the centered author credit and Follow row, from `author` in `lib/series-config.json`), config, meta and data pattern as the plain template. No backend, no API keys, no third-party scripts. MIT licensed.
+Watch one gift order move through a small workshop with four roles (planner, workers, checker and delivery) and see how multi-agent AI workflows split work. Step through ten steps, see each handoff, and read the plain meaning of each step "in an AI workflow". Free, MIT licensed, provided as-is.
 
-## Use it
+Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
 
-1. Copy this folder to `apps/gift-NN-<slug>/` (push-ready as its own repo). Then rename the package: `npm pkg set name=gift-NN-<slug>` and `npm install --package-lock-only` so `package-lock.json` follows (same name as the folder and GitHub repo; never leave `playing-santa-gift-nextjs`). `npm run check` fails if the name is wrong.
-2. Run `npm pkg set name=gift-NN-<slug>`. The gift number is read from the package name (see `next.config.mjs`); skin, accent, title and footer badge follow from `lib/series-config.json`.
-3. Replace the `REPLACE` text in `app/layout.tsx` and `app/page.tsx`; build the app in `app/` and `components/`.
-4. `npm install`, then `npm run dev`. Before pushing: `npm run lint`, `npm run build` (static export to `out/`), `npm run check`.
+Try it: [Elf Workshop](https://gift-11-elf-workshop.vercel.app/)
 
-## Configuration
+No accounts, ads, tracking or network calls, and nothing you do is saved. The app works offline after the first visit. The scenario is made up to show the pattern, and the minutes are invented.
 
-- `output: 'export'` and `images.unoptimized: true` in `next.config.mjs`.
-- Framer Motion is available but optional (`components/FadeRise.tsx` shows the pattern with `useReducedMotion`). Remove the dependency if unused. Animate transform and opacity only.
-- Interactive pieces are isolated client components (`"use client"`); layout and pages stay server components.
+## How to use
 
-## Shared files (do not edit the copies)
+1. Read **The order** at the top of the workshop. It is the one request the team works on.
+2. Press **Next step** to move through the ten steps. Each step names what happens "In the workshop" and what it means "In an AI workflow".
+3. Watch the floor. The station in focus is outlined, a small envelope rides between stations at each handoff, and the box fills up as the work goes along. Messages passed in the step are listed under the text.
+4. Press **Back** to go to the previous step, or tap a numbered button to jump to any step. On a keyboard, the left and right arrow keys move between steps.
+5. Press **Play** to move on by itself every few seconds, and **Pause** to stop. **Restart** returns to step 1.
+6. Read **Who works when**. Each bar is one job and bars that overlap ran side by side. The vertical line is the clock for the step you are on.
+7. Read **What the team gained and what it cost** for the totals, then **The four roles** and **Borrow the pattern** for ideas to use in your own work.
+8. The step is kept in the address (for example `#step=6`), so you can share a link to one step. If your device asks for reduced motion, the animations are replaced by instant changes.
+9. To install the app, use your browser's Install or Add to Home Screen option.
 
-`lib/series-config.json` and `lib/series-config.ts`, `app/tokens/*` (tokens, motion primitives, `graphics.js`), `scripts/check-repo.mjs`. Edit the sources in `templates/` and run `python execution/scripts/holiday_sync_templates.py`. Tokens are frozen at end of Dec 14.
+## Stack
 
-## Data and Open Graph
+Next.js (static export), React and TypeScript from the series template, with the shared Playing Santa tokens and footer, and Framer Motion (loaded lazily with `LazyMotion`) for the handoffs and the timeline. No backend, no database, no third-party scripts, no API keys. The scenario is plain data in `lib/scenario.mjs`. A small pure engine (`lib/engine.mjs`) computes the schedule from each job's dependencies, the summary numbers and the state of each step, so no timing is typed in by hand. Motion uses transform and opacity only. A web app manifest (`public/manifest.webmanifest`) makes the app installable and a service worker (`public/sw.js`) keeps the page for offline use.
 
-`data/*.json` carry `dataAsOf`; render it with `<DataAsOf />`. OG image slot: `public/og/og.png` (1200 x 630); set `appUrl` in config (until then the layout falls back to the planned `https://gift-NN-slug.vercel.app`). Never change the image after release.
+## Run it
+
+```
+npm install
+npm run dev -- -p 9011        # then open http://localhost:9011
+npm run build                 # static export to out/
+cd out && python3 -m http.server 9011   # serve the built site, then open http://localhost:9011
+npm test                      # schedule engine and scenario tests (node:test, Node 20+)
+npm run lint
+npm run check                 # repo check: LICENSE, README, disclaimer, no third-party scripts, key scan
+node scripts/audit.mjs        # validates the scenario and prints the computed schedule
+npm run browser-check         # optional: drives headless Chrome against out/ (run npm run build first)
+```
+
+## Files
+
+- `lib/scenario.mjs` the roles, jobs, messages and ten steps as data; `lib/engine.mjs` the pure schedule and state engine (no DOM)
+- `components/Workshop.tsx` the step-through, summary and roles; `components/Scene.tsx` the workshop floor; `components/Timeline.tsx` the bars and clock; `components/Art.tsx` the elf, icons and gift box
+- `components/RegisterSW.tsx` and `public/sw.js` offline support; `public/manifest.webmanifest` and `public/icons/` the install icons
+- `lib/series-config.*`, `app/tokens/`, `scripts/check-repo.mjs` come from the Next.js template (do not edit)
+- `og/og.png` original Open Graph image (1200 x 630); its OG tags point at https://gift-11-elf-workshop.vercel.app/
 
 ## Attributions
 
-List any third-party art, fonts or code here (none by default).
-
-## Responsive checklist
-
-- [ ] Viewport meta (`width=device-width, initial-scale=1, viewport-fit=cover`) or Next.js `viewport` export present (enforced by `check-repo.mjs`).
-- [ ] No horizontal scroll at 320 px wide; test 320, 375, 414, 768.
-- [ ] Mobile-first CSS; breakpoints 360, 600, 900 px; fluid type and spacing from tokens.
-- [ ] Tap targets at least 44x44 px (`--tap`); spacing between adjacent targets.
-- [ ] Inputs at 16 px font-size minimum (no iOS zoom).
-- [ ] `100dvh`, never `100vh`; safe-area insets respected (`--safe-*`).
-- [ ] Canvas sized with `fitCanvas()` (devicePixelRatio); SVG uses viewBox and `width: 100%`.
-- [ ] Every hover effect has a touch equivalent (`:active` or `:focus-visible`); use `@media (hover: hover)`.
-- [ ] Print output unchanged.
-- [ ] Checked on a real phone before release (not done by the foundation build).
+All graphics (elves, role icons, gift box, Open Graph image) are original inline SVG; no third-party fonts, images or code beyond Framer Motion (MIT). System fonts only. The elves are generic figures and are not based on any character.
 
 ## License
 
 MIT, see `LICENSE`. Hosting: Vercel (`*.vercel.app`); `vercel.json` sets a Content-Security-Policy limited to self (inline scripts are allowed because Next.js emits them).
-
-## App README (required in every gift repo)
-
-Each gift's README starts with its title, a one-paragraph description, then these lines, each on its own line:
-
-```
-Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
-
-Try it: [<App name>](https://gift-NN-<slug>.vercel.app/)
-```
-
-Then a `## How to use` section (numbered, step by step, using the exact button and field names from the UI, with separate sender and receiver paths where the app has both), placed before `## Stack`. Take the hub and app URLs from `series-config.json`; fill the app link once the Vercel URL exists.
