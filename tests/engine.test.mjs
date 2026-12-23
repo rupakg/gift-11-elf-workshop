@@ -140,3 +140,13 @@ test("the caveat says made-up and not advice", () => {
 test("no prose colons in lesson lines and titles", () => {
   for (const s of STEPS) { assert.doesNotMatch(s.title, /:/); assert.doesNotMatch(s.lesson, /:/); }
 });
+
+test("stateAt: handoffs are the messages of that step only", () => {
+  assert.deepEqual(stateAt(scenario, 1).handoffs.map((m) => `${m.from}>${m.to}`), ["planner>picker", "planner>writer"]);
+  assert.deepEqual(stateAt(scenario, 4).handoffs.map((m) => `${m.from}>${m.to}`), ["writer>checker", "wrapper>checker"]);
+  assert.deepEqual(stateAt(scenario, 5).handoffs, []);
+});
+
+test("every step has a lesson, an elf line and an AI line", () => {
+  for (const s of STEPS) for (const k of ["title", "elf", "ai", "lesson"]) assert.ok(s[k] && s[k].length > (k === "title" ? 3 : 10), `${s.id}.${k}`);
+});
