@@ -98,14 +98,15 @@ export default function Scene({ label, laneStates, laneLabels, handoffs, seen, s
       {/* handoff tokens ride from sender to receiver, then rest by the receiver until the next step */}
       {handoffs.map((h, i) => {
         const from = STATIONS[h.from], to = STATIONS[h.to];
-        const off = (i - (handoffs.length - 1) / 2) * 18;
+        // rest at the upper right of the station card, clear of the WORKERS caption; clamp inside the view box
+        const rx = Math.min(to.x + 26 + (i - (handoffs.length - 1) / 2) * 14, 322);
         return (
           <m.g key={`${stepKey}-${h.from}-${h.to}`}
-            initial={reduce ? { x: to.x + off, y: to.y - 34, opacity: 0 } : { x: from.x, y: from.y, opacity: 0, scale: 0.6 }}
-            animate={{ x: to.x + off, y: to.y - 34, opacity: 1, scale: 1 }}
+            initial={reduce ? { x: rx, y: to.y - 34, opacity: 0 } : { x: from.x, y: from.y, opacity: 0, scale: 0.6 }}
+            animate={{ x: rx, y: to.y - 34, opacity: 1, scale: 1 }}
             transition={reduce ? { duration: 0.01 } : { type: "spring", stiffness: 70, damping: 16, delay: 0.15 + i * 0.12 }}
             style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-            <g transform="translate(-14 -10)">
+            <g transform="translate(-10 -7) scale(0.7)">
               <rect width="28" height="20" rx="4" fill="var(--accent)" stroke="var(--surface)" strokeWidth="2" />
               <path d="M2 3l12 9L26 3" fill="none" stroke="var(--on-accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </g>
