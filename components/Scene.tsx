@@ -49,8 +49,8 @@ export default function Scene({ label, laneStates, laneLabels, handoffs, seen, s
   return (
     <svg className="scene" viewBox="0 0 340 300" role="img" aria-label={label}>
       {/* workers bracket */}
-      <rect x="6" y="92" width="328" height="96" rx="20" fill="var(--c-workers)" fillOpacity="0.07" stroke="var(--c-workers)" strokeOpacity="0.35" strokeDasharray="4 5" />
-      <text x="20" y="101" className="scene-cap">WORKERS</text>
+      <rect x="6" y="85" width="328" height="103" rx="20" fill="var(--c-workers)" fillOpacity="0.07" stroke="var(--c-workers)" strokeOpacity="0.35" strokeDasharray="4 5" />
+      <text x="20" y="96" className="scene-cap">WORKERS</text>
 
       {/* flow lines sit behind the cards */}
       {LINES.map((l) => (
