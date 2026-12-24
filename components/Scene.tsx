@@ -6,20 +6,20 @@ import { Elf, GiftBox, RoleIcon } from "./Art";
 type Pos = { x: number; y: number };
 export const STATIONS: Record<string, Pos> = {
   planner: { x: 170, y: 44 },
-  picker: { x: 62, y: 140 },
-  wrapper: { x: 170, y: 140 },
-  writer: { x: 278, y: 140 },
-  checker: { x: 170, y: 250 },
-  delivery: { x: 278, y: 250 },
+  picker: { x: 62, y: 150 },
+  wrapper: { x: 170, y: 150 },
+  writer: { x: 278, y: 150 },
+  checker: { x: 170, y: 260 },
+  delivery: { x: 278, y: 260 },
 };
-const BOX: Pos = { x: 62, y: 250 };
+const BOX: Pos = { x: 62, y: 260 };
 const ROLE_COLOR: Record<string, string> = {
   planner: "var(--c-planner)", picker: "var(--c-workers)", wrapper: "var(--c-workers)", writer: "var(--c-workers)", checker: "var(--c-checker)", delivery: "var(--c-delivery)",
 };
 const LINES: { from: string; to: string; curve?: Pos }[] = [
   { from: "planner", to: "picker" }, { from: "planner", to: "wrapper" }, { from: "planner", to: "writer" },
   { from: "picker", to: "wrapper" }, { from: "wrapper", to: "checker" }, { from: "writer", to: "checker" },
-  { from: "checker", to: "delivery" }, { from: "checker", to: "writer", curve: { x: 196, y: 214 } },
+  { from: "checker", to: "delivery" }, { from: "checker", to: "writer", curve: { x: 196, y: 224 } },
 ];
 const CARD_W = 88;
 const CARD_H = 74;
@@ -47,10 +47,10 @@ export default function Scene({ label, laneStates, laneLabels, handoffs, seen, s
   const wasSeen = (l: (typeof LINES)[number]) => seen.some((h) => h.from === l.from && h.to === l.to);
 
   return (
-    <svg className="scene" viewBox="0 0 340 300" role="img" aria-label={label}>
+    <svg className="scene" viewBox="0 0 340 310" role="img" aria-label={label}>
       {/* workers bracket */}
-      <rect x="6" y="85" width="328" height="103" rx="20" fill="var(--c-workers)" fillOpacity="0.07" stroke="var(--c-workers)" strokeOpacity="0.35" strokeDasharray="4 5" />
-      <text x="20" y="96" className="scene-cap">WORKERS</text>
+      <rect x="6" y="95" width="328" height="103" rx="20" fill="var(--c-workers)" fillOpacity="0.07" stroke="var(--c-workers)" strokeOpacity="0.35" strokeDasharray="4 5" />
+      <text x="20" y="106" className="scene-cap">WORKERS</text>
 
       {/* flow lines sit behind the cards */}
       {LINES.map((l) => (
