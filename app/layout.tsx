@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-skin={gift.skin} style={{ "--accent": gift.accent } as CSSProperties}>
+    <html lang="en" suppressHydrationWarning data-skin={gift.skin} style={{ "--accent": gift.accent } as CSSProperties}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader />
